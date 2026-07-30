@@ -1,0 +1,47 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscription - Comparaison interlaboratoire</title>
+    <link rel="stylesheet" href="{% static 'comparaison/styles.css' %}">
+</head>
+<body class="auth-body">
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <div class="auth-brand">
+                <div class="hero-icon">ILC</div>
+                <p class="eyebrow">Nouveau compte</p>
+                <h1>Creer un acces</h1>
+                <p class="subtitle">Apres inscription, vous serez redirige vers le tableau de bord.</p>
+            </div>
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                <label>
+                    Nom d'utilisateur
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </label>
+                <label>
+                    Mot de passe
+                    {{ form.password1 }}
+                    {{ form.password1.errors }}
+                </label>
+                <label>
+                    Confirmation
+                    {{ form.password2 }}
+                    {{ form.password2.errors }}
+                </label>
+                <button class="btn primary auth-submit" type="submit">Creer le compte</button>
+            </form>
+
+            <p class="auth-link">
+                Deja un compte ?
+                <a href="{% url 'comparaison:login' %}">Se connecter</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

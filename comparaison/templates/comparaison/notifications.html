@@ -1,0 +1,57 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="{% static 'comparaison/styles.css' %}">
+</head>
+<body>
+    <main class="shell">
+        <header class="hero">
+            <div class="hero-icon">NOT</div>
+            <div>
+                <p class="eyebrow">Suivi application</p>
+                <h1>Notifications</h1>
+                <p class="subtitle">Alertes sur les mesures non conformes, exports PDF et mises a jour importantes.</p>
+            </div>
+            <div class="session-box">
+                <a class="btn" href="{% url 'comparaison:dashboard' %}">Dashboard</a>
+                <a class="btn" href="{% url 'comparaison:logout' %}">Deconnexion</a>
+            </div>
+        </header>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <section class="panel">
+            <div class="panel-title">
+                <h2>Centre de notifications</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <button class="btn primary" type="submit">Marquer comme lues</button>
+                </form>
+            </div>
+            <div class="notification-list">
+                {% for notification in notifications %}
+                    <article class="notification-card {{ notification.level }} {% if notification.is_read %}read{% endif %}">
+                        <div class="notification-head">
+                            <strong>{{ notification.title }}</strong>
+                            <span>{{ notification.created_at|date:"d/m/Y H:i" }}</span>
+                        </div>
+                        <p>{{ notification.message }}</p>
+                    </article>
+                {% empty %}
+                    <p class="empty">Aucune notification pour le moment.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

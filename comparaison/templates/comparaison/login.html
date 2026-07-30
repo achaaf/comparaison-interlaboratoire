@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion - Comparaison interlaboratoire</title>
+    <link rel="stylesheet" href="{% static 'comparaison/styles.css' %}">
+</head>
+<body class="auth-body">
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <div class="auth-brand">
+                <div class="hero-icon">ILC</div>
+                <p class="eyebrow">Acces securise</p>
+                <h1>Comparaison interlaboratoire</h1>
+                <p class="subtitle">Connectez-vous pour gerer les paliers, participants, mesures et rapports.</p>
+            </div>
+
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="message error">{{ form.non_field_errors }}</div>
+                {% endif %}
+                <label>
+                    Nom d'utilisateur
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </label>
+                <label>
+                    Mot de passe
+                    {{ form.password }}
+                    {{ form.password.errors }}
+                </label>
+                <button class="btn primary auth-submit" type="submit">Se connecter</button>
+            </form>
+
+            <p class="auth-link">
+                Pas encore de compte ?
+                <a href="{% url 'comparaison:signup' %}">Creer un compte</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

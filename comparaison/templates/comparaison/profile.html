@@ -1,0 +1,71 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profil laboratoire</title>
+    <link rel="stylesheet" href="{% static 'comparaison/styles.css' %}">
+</head>
+<body>
+    <main class="shell">
+        <header class="hero">
+            <div class="hero-icon">LAB</div>
+            <div>
+                <p class="eyebrow">Profil laboratoire</p>
+                <h1>Informations du laboratoire</h1>
+                <p class="subtitle">Ces informations peuvent accompagner les rapports et l'identification du compte.</p>
+            </div>
+            <div class="session-box">
+                <a class="btn" href="{% url 'comparaison:dashboard' %}">Dashboard</a>
+                <a class="btn" href="{% url 'comparaison:logout' %}">Deconnexion</a>
+            </div>
+        </header>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <section class="panel">
+            <form method="post" class="profile-grid">
+                {% csrf_token %}
+                <label>
+                    Nom du laboratoire
+                    <input name="laboratory_name" value="{{ profile.laboratory_name }}">
+                </label>
+                <label>
+                    Responsable
+                    <input name="manager_name" value="{{ profile.manager_name }}">
+                </label>
+                <label>
+                    Email
+                    <input type="email" name="email" value="{{ profile.email }}">
+                </label>
+                <label>
+                    Telephone
+                    <input name="phone" value="{{ profile.phone }}">
+                </label>
+                <label>
+                    Numero d'accreditation
+                    <input name="accreditation_number" value="{{ profile.accreditation_number }}">
+                </label>
+                <label>
+                    Adresse
+                    <input name="address" value="{{ profile.address }}">
+                </label>
+                <label class="full-span">
+                    Notes
+                    <textarea name="notes">{{ profile.notes }}</textarea>
+                </label>
+                <div class="form-actions full-span">
+                    <button class="btn primary" type="submit">Enregistrer le profil</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
